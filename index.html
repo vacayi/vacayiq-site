@@ -157,6 +157,13 @@ section{padding:clamp(72px,10vw,120px) 0}
 .forwhom .big em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .forwhom .sub{margin:18px auto 0;max-width:36em;color:var(--soft)}
 
+/* ============ the film ============ */
+.film{text-align:center;padding:clamp(40px,5vw,64px) 0 clamp(72px,9vw,104px)}
+.film h2{margin:0 auto}
+.film .lead{margin:18px auto 0}
+.film video{display:block;width:min(100%,380px);height:auto;aspect-ratio:9/16;margin:32px auto 0;
+  border-radius:var(--r-stage);background:#160D24;box-shadow:var(--shadow)}
+
 /* ============ feature sections ============ */
 .feat .wrap{display:grid;gap:44px;align-items:center}
 .feat .lead{margin-top:18px}
@@ -340,6 +347,19 @@ section{padding:clamp(72px,10vw,120px) 0}
     <li class="r d2"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><b>A planner you can talk to</b><span>Add a stop, swap a restaurant, ask what to pack.</span></div></li>
     <li class="r d3"><svg class="icon" aria-hidden="true"><use href="#i-crew"/></svg><div><b>Built for the people going</b><span>Ages, allergies, mobility, pets and interests shape every choice.</span></div></li>
   </ul></div>
+</section>
+
+<!-- ============ THE FILM ============ -->
+<!-- The website's cut: the same film as the social one, with no word about price. -->
+<section class="film" id="watch">
+  <div class="wrap">
+    <p class="eyebrow r">Watch it think</p>
+    <h2 class="r d1">Two crews. Two very different trips.</h2>
+    <p class="lead r d2">An anniversary for two in Sedona, and a family of four in Orlando. The travellers are made up. The guides are real: VacayIQ wrote both with Voyager.</p>
+    <video class="r d2" controls playsinline preload="none" width="720" height="1280" poster="img/film/two-crews.jpg" aria-label="VacayIQ builds two travel guides, one for an anniversary couple and one for a family of four">
+      <source src="img/film/two-crews.mp4" type="video/mp4">
+    </video>
+  </div>
 </section>
 
 <!-- ============ WHO IT'S FOR ============ -->
