@@ -356,7 +356,7 @@ section{padding:clamp(72px,10vw,120px) 0}
     <p class="eyebrow r">Watch it think</p>
     <h2 class="r d1">Two crews. Two very different trips.</h2>
     <p class="lead r d2">An anniversary for two in Sedona, and a family of four in Orlando. The travellers are made up. The guides are real: VacayIQ wrote both with Voyager.</p>
-    <video class="r d2" controls playsinline preload="none" width="720" height="1280" poster="img/film/two-crews.jpg" aria-label="VacayIQ builds two travel guides, one for an anniversary couple and one for a family of four">
+    <video class="r d2" id="film" controls muted playsinline preload="none" width="720" height="1280" poster="img/film/two-crews.jpg" aria-label="VacayIQ builds two travel guides, one for an anniversary couple and one for a family of four">
       <source src="img/film/two-crews.mp4" type="video/mp4">
     </video>
   </div>
@@ -677,6 +677,32 @@ section{padding:clamp(72px,10vw,120px) 0}
   }, function(){
     chips.forEach(function(c){ c.setAttribute("aria-pressed", "true"); }); refresh();
   });
+
+  // ---- the film: plays when scrolled to, pauses when scrolled past ------------
+  // Muted, or no browser would start it (the film has no sound anyway). Same
+  // rule as the demo above: THE MOMENT SOMEONE PAUSES IT, IT STANDS DOWN. It
+  // stays a plain press-play video for reduced motion, for a phone saving data,
+  // and wherever the browser refuses, so nothing here has to succeed.
+  (function(){
+    var v = $("#film"), net = navigator.connection;
+    if (!v || reduce || (net && net.saveData) || !("IntersectionObserver" in window)) return;
+    var seen = false, taken = false;
+    // Full screen and picture-in-picture are someone watching, not someone leaving.
+    function elsewhere(){
+      return document.fullscreenElement === v || v.webkitDisplayingFullscreen ||
+        document.pictureInPictureElement === v;
+    }
+    v.addEventListener("pause", function(){
+      if (seen && !v.ended && !document.hidden) taken = true;
+    });
+    new IntersectionObserver(function(es){
+      seen = es[es.length - 1].intersectionRatio >= .4;
+      if (!seen) { if (!v.paused && !elsewhere()) v.pause(); return; }
+      if (taken || v.ended || !v.paused) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+    }, { threshold: [0, .4] }).observe(v);
+  })();
 
   // ---- the nav marks the section on screen; the phone bar shows after the hero --
   var links = $$(".top nav a"), mcta = $("#mcta"), get = $("#get"), hero = $("#product");
